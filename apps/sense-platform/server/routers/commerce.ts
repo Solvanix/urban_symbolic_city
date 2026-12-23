@@ -1,10 +1,10 @@
 /**
  * Commerce router — backend-agnostic tRPC surface for the storefront.
  *
- * The router is intentionally thin: zod validates input, then delegates to the
- * named functions exported from `server/_core/shopify`. If we ever swap
- * commerce backends, only `_core/shopify.ts` + `_core/shopifyNormalize.ts`
- * change — this router stays put.
+ * The active catalog, cart and order flow uses SENSE's internal commerce DB.
+ * Legacy Shopify adapter files are retained for historical/reference context,
+ * but Shopify is outside the approved SENSE commerce architecture. Do not
+ * reconnect this router to Shopify without an explicit architecture decision.
  */
 
 import { z } from "zod";
